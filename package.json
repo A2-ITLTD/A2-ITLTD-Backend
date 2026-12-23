@@ -2,7 +2,7 @@
   "name": "a2it-full-website-backend",
   "version": "1.0.0",
   "main": "index.js",
-  "description": "Merged backend for the A2IT website/CMS (/api) and the A2IT HRM system (/api/v1)",
+  "description": "Backend for the A2IT website/CMS (/api)",
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",
@@ -12,13 +12,10 @@
     "seed": "node scripts/seed.js",
     "seed:track-records": "node scripts/seedTrackRecords.js",
     "seed:portfolio": "node scripts/seedPortfolioFromFrontend.js",
-    "seed:hrm-admin": "node hrm/seed/adminSeed.js",
     "seed:dashboard-admin": "node scripts/seedDashboardAdmin.js",
     "seed:service-taxonomy": "node scripts/seedServiceTaxonomy.js",
     "seed:service-content": "node scripts/seedServiceContent.js",
     "seed:leaders": "node scripts/seedLeaders.js",
-    "migrate:hrm": "node scripts/migrate-hrm-data.js",
-    "migrate:hrm-images": "node scripts/migrate-hrm-cloudinary.js",
     "migrate:service-menu": "node scripts/updateServiceMenuCategories.js"
   },
   "keywords": [],

@@ -56,6 +56,7 @@ const siteSettingsSchema = new mongoose.Schema(
     },
 
     showPackagesOnHomepage: { type: Boolean, default: false },
+    hrmUrl: { type: String, trim: true, default: "" },
 
     // Marker so we always operate on the same single document.
     singleton: { type: String, default: "main", unique: true, immutable: true },

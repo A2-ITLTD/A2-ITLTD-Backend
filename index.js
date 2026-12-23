@@ -33,10 +33,6 @@ const pageImagesRoutes = require("./routes/pageImages");
 const careerApplicationsRoutes = require("./routes/careerApplications");
 const jobsRoutes = require("./routes/jobs");
 
-// HRM module (merged) — everything under /api/v1
-const hrmRoutes = require("./hrm/routes/api");
-const { initHrm } = require("./hrm/bootstrap");
-
 const app = express();
 
 // Enhanced middleware setup
@@ -62,13 +58,8 @@ app.use(
   }),
 );
 
-// Connect to MongoDB (single database for both the website and HRM),
-// then start the HRM background jobs.
-connectDB().then(() => {
-  initHrm().catch((err) =>
-    console.error("❌ [HRM] bootstrap failed:", err.message),
-  );
-});
+// Connect to MongoDB
+connectDB();
 
 // Parse various content types with increased limits
 app.use(bodyParser.json({ limit: "10mb" }));
@@ -87,7 +78,6 @@ app.get("/", (req, res) => {
       test: "/api/test",
       sendEmail: "/api/send-email (POST)",
       website: "Website/CMS routes are prefixed with /api",
-      hrm: "HRM routes are prefixed with /api/v1",
     },
   });
 });
@@ -765,11 +755,6 @@ app.use("/api/career-applications", careerApplicationsRoutes);
 app.use("/api/jobs", jobsRoutes);
 
 // ============================================
-// HRM API Routes (merged HRM system)
-// ============================================
-app.use("/api/v1", hrmRoutes);
-
-// ============================================
 // End API Routes
 // ============================================
 
@@ -793,8 +778,7 @@ if (require.main === module) {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`\n🚀 Server running on port ${PORT}`);
     console.log(`📝 Test endpoint:   http://localhost:${PORT}/api/test`);
-    console.log(`🌐 Website API:     http://localhost:${PORT}/api/...`);
-    console.log(`👥 HRM API:         http://localhost:${PORT}/api/v1/...\n`);
+    console.log(`🌐 Website API:     http://localhost:${PORT}/api/...\n`);
   });
 }
 

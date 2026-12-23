@@ -40,6 +40,7 @@ const updateSiteSettings = async (req, res) => {
       longitude,
       social,
       showPackagesOnHomepage,
+      hrmUrl,
     } = req.body;
 
     if (siteName !== undefined) settings.siteName = siteName;
@@ -76,6 +77,10 @@ const updateSiteSettings = async (req, res) => {
 
     if (showPackagesOnHomepage !== undefined) {
       settings.showPackagesOnHomepage = Boolean(showPackagesOnHomepage);
+    }
+
+    if (hrmUrl !== undefined) {
+      settings.hrmUrl = String(hrmUrl).trim();
     }
 
     if (social && typeof social === "object") {

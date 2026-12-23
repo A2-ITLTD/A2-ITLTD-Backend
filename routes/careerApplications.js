@@ -8,7 +8,7 @@ const {
   adminMiddleware,
   requireAdminOrModerator,
 } = require("../middleware/auth");
-const SendEmailUtility = require("../hrm/utility/SendEmailUtility");
+const SendEmailUtility = require("../utils/SendEmailUtility");
 
 const router = express.Router();
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
